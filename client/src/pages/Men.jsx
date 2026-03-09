@@ -11,7 +11,9 @@ const Men = () => {
         let isMounted = true;
         const fetchData = async () => {
             try {
-                const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/men`);
+                const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/Men`);
+                console.log(res);
+                console.log(res.data);
                 if (isMounted) {
                     const sorted = res.data.sort((a, b) => parseInt(b.reviews) - parseInt(a.reviews))
                     setProducts(sorted);
